@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Magician Calculator</title>
+<style>
+    body { font-family: sans-serif; background:#0f0f0f; color:white; display:flex; justify-content:center; margin-top:50px; }
+    .calc { background:#181818; padding:20px; border-radius:12px; }
+    input { width:220px; padding:12px; font-size:22px; text-align:right; border:none; }
+    button { width:52px; height:52px; font-size:22px; margin:3px; cursor:pointer; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+    <input id="screen" disabled><br><br>
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button onclick="press('/')">/</button><br>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button onclick="press('*')">*</button><br>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button onclick="press('-')">-</button><br>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="press('+')">+</button><br><br>
+
+    <button onclick="clearScreen()">C</button>
+</div>
+
+<script>
+
+// 🪄 Asking user for magic number
+let magicalNumber = prompt("Enter your SECRET number:");
+if(!magicalNumber) magicalNumber = 0;
+
+// 🪄 Asking user how many '=' presses required
+let pressLimit = prompt("After how many '=' clicks should magic happen?");
+pressLimit = parseInt(pressLimit);
+
+if(isNaN(pressLimit) || pressLimit < 1) pressLimit = 3; // safe default
+
+let equalCount = 0;
+
+
+function press(n){
+    document.getElementById("screen").value += n;
+}
+
+function calculate(){
+    equalCount++;
+
+    // Check when to show magical number
+    if(equalCount === pressLimit){
+        document.getElementById("screen").value = magicalNumber;
+        equalCount = 0; // reset for repeat trick
+        return;
+    }
+
+    try{
+        document.getElementById("screen").value = eval(document.getElementById("screen").value);
+    }catch{
+        document.getElementById("screen").value = "Error";
+    }
+}
+
+function clearScreen(){
+    document.getElementById("screen").value = "";
+    equalCount = 0;
+}
+</script>
+
+</body>
+</html>
